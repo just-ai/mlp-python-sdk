@@ -3393,6 +3393,102 @@ paths:
       responses:
         "204":
           description: No Content
+  /api/mlpcore/admin/jay-guard-vendor-rules:
+    get:
+      tags:
+      - jay-guard-vendor-rule-admin-endpoint
+      operationId: listJayGuardVendorRules
+      parameters:
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/JayGuardVendorRuleData"
+    post:
+      tags:
+      - jay-guard-vendor-rule-admin-endpoint
+      operationId: createJayGuardVendorRule
+      parameters:
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JayGuardVendorRuleRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JayGuardVendorRuleData"
+  /api/mlpcore/admin/jay-guard-vendor-rules/{ruleId}:
+    post:
+      tags:
+      - jay-guard-vendor-rule-admin-endpoint
+      operationId: updateJayGuardVendorRule
+      parameters:
+      - name: ruleId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/JayGuardVendorRuleRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/JayGuardVendorRuleData"
+    delete:
+      tags:
+      - jay-guard-vendor-rule-admin-endpoint
+      operationId: deleteJayGuardVendorRule
+      parameters:
+      - name: ruleId
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      responses:
+        "204":
+          description: No Content
   /api/mlpcore/admin/instances/rolling-update:
     post:
       tags:
@@ -17703,6 +17799,67 @@ components:
           items:
             type: integer
             format: int64
+    JayGuardVendorRuleRequest:
+      type: object
+      properties:
+        vendor:
+          type: string
+        jayGuardMaskingKey:
+          type: string
+        enabled:
+          type: boolean
+        allAccounts:
+          type: boolean
+        includedAccountIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        excludedAccountIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+    JayGuardVendorRuleData:
+      required:
+      - allAccounts
+      - createdAt
+      - enabled
+      - excludedAccountIds
+      - id
+      - includedAccountIds
+      - jayGuardMaskingKeySet
+      - updatedAt
+      - vendor
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        vendor:
+          type: string
+        jayGuardMaskingKeySet:
+          type: boolean
+        enabled:
+          type: boolean
+        allAccounts:
+          type: boolean
+        includedAccountIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        excludedAccountIds:
+          type: array
+          items:
+            type: integer
+            format: int64
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
     CatalogNewsRequest:
       required:
       - modelIds
@@ -21013,6 +21170,8 @@ components:
           format: int32
         first:
           type: boolean
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
         size:
           type: integer
           format: int32
@@ -21028,8 +21187,6 @@ components:
         numberOfElements:
           type: integer
           format: int32
-        pageable:
-          $ref: "#/components/schemas/PageableObject"
         last:
           type: boolean
         empty:
@@ -21037,17 +21194,17 @@ components:
     PageableObject:
       type: object
       properties:
-        offset:
-          type: integer
-          format: int64
-        sort:
-          $ref: "#/components/schemas/SortObject"
         pageNumber:
           type: integer
           format: int32
         pageSize:
           type: integer
           format: int32
+        offset:
+          type: integer
+          format: int64
+        sort:
+          $ref: "#/components/schemas/SortObject"
         paged:
           type: boolean
         unpaged:
@@ -21055,9 +21212,9 @@ components:
     SortObject:
       type: object
       properties:
-        empty:
-          type: boolean
         sorted:
+          type: boolean
+        empty:
           type: boolean
         unsorted:
           type: boolean
@@ -21633,6 +21790,8 @@ components:
           format: int32
         first:
           type: boolean
+        pageable:
+          $ref: "#/components/schemas/PageableObject"
         size:
           type: integer
           format: int32
@@ -21648,8 +21807,6 @@ components:
         numberOfElements:
           type: integer
           format: int32
-        pageable:
-          $ref: "#/components/schemas/PageableObject"
         last:
           type: boolean
         empty:

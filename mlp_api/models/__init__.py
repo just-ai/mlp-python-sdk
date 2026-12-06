@@ -155,6 +155,8 @@ from mlp_api.models.invite_members_request_data import InviteMembersRequestData
 from mlp_api.models.invite_members_result_data import InviteMembersResultData
 from mlp_api.models.ip_access_check_result import IpAccessCheckResult
 from mlp_api.models.issued_key_data import IssuedKeyData
+from mlp_api.models.jay_guard_vendor_rule_data import JayGuardVendorRuleData
+from mlp_api.models.jay_guard_vendor_rule_request import JayGuardVendorRuleRequest
 from mlp_api.models.job_status_data import JobStatusData
 from mlp_api.models.job_status_data_v2 import JobStatusDataV2
 from mlp_api.models.key_binding_data import KeyBindingData
