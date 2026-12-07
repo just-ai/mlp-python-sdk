@@ -93,6 +93,59 @@ paths:
       responses:
         "204":
           description: No Content
+  /api/mlpcore/admin/v2/pricing/{provider}/stores-data:
+    put:
+      tags:
+      - llm-pricing-v-2-admin-endpoint
+      operationId: setStoresData
+      parameters:
+      - name: provider
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - ALIBABA
+          - ANTHROPIC
+          - BYTEDANCE
+          - DEEPSEEK
+          - FAL
+          - GAMMA
+          - GOOGLE
+          - HEYGEN
+          - JUSTAI
+          - LINKHARBOR
+          - MANUS
+          - OPENAI
+          - OPENROUTER
+          - PARALLEL
+          - PERPLEXITY
+          - SBER
+          - SWOO
+          - VEAI
+          - VELORA
+          - YANDEX
+          - ZAI
+          - OTHER
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LlmPricingV2StoresDataRequest"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LlmPricingV2StoresDataView"
   /api/mlpcore/admin/v2/pricing/{provider}/rf-localized:
     put:
       tags:
@@ -9524,6 +9577,27 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/VeaiPricingSyncReport"
+  /api/mlpcore/admin/v2/pricing/stores-data:
+    get:
+      tags:
+      - llm-pricing-v-2-admin-endpoint
+      operationId: listStoresData
+      parameters:
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/LlmPricingV2StoresDataView"
   /api/mlpcore/admin/v2/pricing/rf-localized:
     get:
       tags:
@@ -14368,6 +14442,54 @@ components:
         name:
           type: string
         displayName:
+          type: string
+    LlmPricingV2StoresDataRequest:
+      required:
+      - storesData
+      type: object
+      properties:
+        storesData:
+          type: boolean
+        storesDataHintRu:
+          type: string
+        storesDataHintEn:
+          type: string
+    LlmPricingV2StoresDataView:
+      required:
+      - provider
+      - storesData
+      type: object
+      properties:
+        provider:
+          type: string
+          enum:
+          - ALIBABA
+          - ANTHROPIC
+          - BYTEDANCE
+          - DEEPSEEK
+          - FAL
+          - GAMMA
+          - GOOGLE
+          - HEYGEN
+          - JUSTAI
+          - LINKHARBOR
+          - MANUS
+          - OPENAI
+          - OPENROUTER
+          - PARALLEL
+          - PERPLEXITY
+          - SBER
+          - SWOO
+          - VEAI
+          - VELORA
+          - YANDEX
+          - ZAI
+          - OTHER
+        storesData:
+          type: boolean
+        storesDataHintRu:
+          type: string
+        storesDataHintEn:
           type: string
     LlmPricingV2RfLocalizedRequest:
       required:
@@ -19873,6 +19995,7 @@ components:
       - providerOptions
       - rfLocalized
       - status
+      - storesData
       - strengths
       - variants
       - vendor
@@ -19941,6 +20064,8 @@ components:
             $ref: "#/components/schemas/CatalogRequestExample"
         rfLocalized:
           type: boolean
+        storesData:
+          type: boolean
         maxConcurrentPerAccount:
           type: integer
           format: int32
@@ -19994,6 +20119,7 @@ components:
       - recommended
       - rfLocalized
       - route
+      - storesData
       - supportedParams
       - variables
       type: object
@@ -20049,6 +20175,12 @@ components:
             type: string
         rfLocalized:
           type: boolean
+        storesData:
+          type: boolean
+        storesDataHintRu:
+          type: string
+        storesDataHintEn:
+          type: string
         maxConcurrentPerAccount:
           type: integer
           format: int32
