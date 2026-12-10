@@ -46,9 +46,12 @@ class CatalogProviderOption(BaseModel):
     variables: conlist(ModelParametersDtoVariablesInner) = Field(...)
     supported_params: conlist(StrictStr) = Field(default=..., alias="supportedParams")
     rf_localized: StrictBool = Field(default=..., alias="rfLocalized")
+    stores_data: StrictBool = Field(default=..., alias="storesData")
+    stores_data_hint_ru: Optional[StrictStr] = Field(default=None, alias="storesDataHintRu")
+    stores_data_hint_en: Optional[StrictStr] = Field(default=None, alias="storesDataHintEn")
     max_concurrent_per_account: Optional[StrictInt] = Field(default=None, alias="maxConcurrentPerAccount")
     schedule: Optional[PricingSchedule] = None
-    __properties = ["id", "label", "modelId", "providerKey", "route", "endpoint", "apis", "serviceActive", "recommended", "cheapest", "prices", "features", "lost", "note", "variables", "supportedParams", "rfLocalized", "maxConcurrentPerAccount", "schedule"]
+    __properties = ["id", "label", "modelId", "providerKey", "route", "endpoint", "apis", "serviceActive", "recommended", "cheapest", "prices", "features", "lost", "note", "variables", "supportedParams", "rfLocalized", "storesData", "storesDataHintRu", "storesDataHintEn", "maxConcurrentPerAccount", "schedule"]
 
     class Config:
         """Pydantic configuration"""
@@ -127,6 +130,9 @@ class CatalogProviderOption(BaseModel):
             "variables": [ModelParametersDtoVariablesInner.from_dict(_item) for _item in obj.get("variables")] if obj.get("variables") is not None else None,
             "supported_params": obj.get("supportedParams"),
             "rf_localized": obj.get("rfLocalized"),
+            "stores_data": obj.get("storesData"),
+            "stores_data_hint_ru": obj.get("storesDataHintRu"),
+            "stores_data_hint_en": obj.get("storesDataHintEn"),
             "max_concurrent_per_account": obj.get("maxConcurrentPerAccount"),
             "schedule": PricingSchedule.from_dict(obj.get("schedule")) if obj.get("schedule") is not None else None
         })

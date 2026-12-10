@@ -45,10 +45,11 @@ class CatalogLlmModel(BaseModel):
     watch: conlist(StrictStr) = Field(...)
     examples: conlist(CatalogRequestExample) = Field(...)
     rf_localized: StrictBool = Field(default=..., alias="rfLocalized")
+    stores_data: StrictBool = Field(default=..., alias="storesData")
     max_concurrent_per_account: Optional[StrictInt] = Field(default=None, alias="maxConcurrentPerAccount")
     provider_options: conlist(CatalogProviderOption) = Field(default=..., alias="providerOptions")
     variants: conlist(CatalogModelVariant) = Field(...)
-    __properties = ["id", "name", "vendor", "hostClass", "modalities", "features", "status", "contextK", "maxOutK", "cutoff", "popularity", "added", "desc", "about", "strengths", "watch", "examples", "rfLocalized", "maxConcurrentPerAccount", "providerOptions", "variants"]
+    __properties = ["id", "name", "vendor", "hostClass", "modalities", "features", "status", "contextK", "maxOutK", "cutoff", "popularity", "added", "desc", "about", "strengths", "watch", "examples", "rfLocalized", "storesData", "maxConcurrentPerAccount", "providerOptions", "variants"]
 
     @validator('host_class')
     def host_class_validate_enum(cls, value):
@@ -147,6 +148,7 @@ class CatalogLlmModel(BaseModel):
             "watch": obj.get("watch"),
             "examples": [CatalogRequestExample.from_dict(_item) for _item in obj.get("examples")] if obj.get("examples") is not None else None,
             "rf_localized": obj.get("rfLocalized"),
+            "stores_data": obj.get("storesData"),
             "max_concurrent_per_account": obj.get("maxConcurrentPerAccount"),
             "provider_options": [CatalogProviderOption.from_dict(_item) for _item in obj.get("providerOptions")] if obj.get("providerOptions") is not None else None,
             "variants": [CatalogModelVariant.from_dict(_item) for _item in obj.get("variants")] if obj.get("variants") is not None else None

@@ -25,6 +25,7 @@ from mlp_api.api.gateway_access_endpoint_api import GatewayAccessEndpointApi
 from mlp_api.api.gateway_access_internal_endpoint_api import GatewayAccessInternalEndpointApi
 from mlp_api.api.image_endpoint_api import ImageEndpointApi
 from mlp_api.api.internal_endpoint_api import InternalEndpointApi
+from mlp_api.api.jay_guard_vendor_rule_admin_endpoint_api import JayGuardVendorRuleAdminEndpointApi
 from mlp_api.api.job_endpoint_api import JobEndpointApi
 from mlp_api.api.key_access_matrix_endpoint_api import KeyAccessMatrixEndpointApi
 from mlp_api.api.key_policy_operator_endpoint_api import KeyPolicyOperatorEndpointApi
