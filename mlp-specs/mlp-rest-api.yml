@@ -6,6 +6,61 @@ servers:
 - url: https://app.caila.io
   description: Generated server url
 paths:
+  /api/mlpcore/v2/account/{account}/keys/default-spending-limits:
+    get:
+      tags:
+      - account-keys-endpoint
+      operationId: getDefaultSpendingLimits
+      parameters:
+      - name: account
+        in: path
+        description: Account id or account name
+        required: true
+        schema:
+          type: string
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultSpendingLimitsData"
+    put:
+      tags:
+      - account-keys-endpoint
+      operationId: putDefaultSpendingLimits
+      parameters:
+      - name: account
+        in: path
+        description: Account id or account name
+        required: true
+        schema:
+          type: string
+      - name: MLP-API-KEY
+        in: header
+        description: token to use instead of a session
+        required: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DefaultSpendingLimitsData"
+        required: true
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultSpendingLimitsData"
   /api/mlpcore/providers/{providerName}/models/{modelName}:
     get:
       tags:
@@ -14128,6 +14183,31 @@ paths:
                 type: object
 components:
   schemas:
+    DefaultSpendingLimitsData:
+      required:
+      - spendingLimits
+      type: object
+      properties:
+        spendingLimits:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpendingLimit"
+    SpendingLimit:
+      required:
+      - interval
+      - maxAmount
+      type: object
+      properties:
+        maxAmount:
+          type: integer
+          format: int64
+        interval:
+          type: string
+          enum:
+          - MINUTE
+          - HOUR
+          - DAY
+          - MONTH
     BooleanConstant:
       required:
       - name
@@ -14791,22 +14871,6 @@ components:
           type: string
         serviceName:
           type: string
-    SpendingLimit:
-      required:
-      - interval
-      - maxAmount
-      type: object
-      properties:
-        maxAmount:
-          type: integer
-          format: int64
-        interval:
-          type: string
-          enum:
-          - MINUTE
-          - HOUR
-          - DAY
-          - MONTH
     TokenRestrictionsData:
       type: object
       properties:

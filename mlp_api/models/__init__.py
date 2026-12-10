@@ -95,6 +95,7 @@ from mlp_api.models.data_image_info_pk import DataImageInfoPK
 from mlp_api.models.data_image_mount_data import DataImageMountData
 from mlp_api.models.dataset_info_data import DatasetInfoData
 from mlp_api.models.dataset_pk import DatasetPK
+from mlp_api.models.default_spending_limits_data import DefaultSpendingLimitsData
 from mlp_api.models.delivery_status_data import DeliveryStatusData
 from mlp_api.models.demote_llm_model_cards_request import DemoteLlmModelCardsRequest
 from mlp_api.models.deprecated_dataset_info_with_content_data import DeprecatedDatasetInfoWithContentData
