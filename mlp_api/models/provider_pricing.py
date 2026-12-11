@@ -38,8 +38,8 @@ class ProviderPricing(BaseModel):
     @validator('provider')
     def provider_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in ('ALIBABA', 'ANTHROPIC', 'BYTEDANCE', 'DEEPSEEK', 'FAL', 'GAMMA', 'GOOGLE', 'HEYGEN', 'JUSTAI', 'LINKHARBOR', 'MANUS', 'OPENAI', 'OPENROUTER', 'PARALLEL', 'PERPLEXITY', 'SBER', 'SWOO', 'VEAI', 'VELORA', 'YANDEX', 'ZAI', 'OTHER'):
-            raise ValueError("must be one of enum values ('ALIBABA', 'ANTHROPIC', 'BYTEDANCE', 'DEEPSEEK', 'FAL', 'GAMMA', 'GOOGLE', 'HEYGEN', 'JUSTAI', 'LINKHARBOR', 'MANUS', 'OPENAI', 'OPENROUTER', 'PARALLEL', 'PERPLEXITY', 'SBER', 'SWOO', 'VEAI', 'VELORA', 'YANDEX', 'ZAI', 'OTHER')")
+        if value not in ('ALIBABA', 'ANTHROPIC', 'BYTEDANCE', 'CAILALLM', 'DEEPSEEK', 'FAL', 'GAMMA', 'GOOGLE', 'HEYGEN', 'JUSTAI', 'LINKHARBOR', 'MANUS', 'OPENAI', 'OPENROUTER', 'PARALLEL', 'PERPLEXITY', 'SBER', 'SWOO', 'VEAI', 'VELORA', 'YANDEX', 'ZAI', 'OTHER'):
+            raise ValueError("must be one of enum values ('ALIBABA', 'ANTHROPIC', 'BYTEDANCE', 'CAILALLM', 'DEEPSEEK', 'FAL', 'GAMMA', 'GOOGLE', 'HEYGEN', 'JUSTAI', 'LINKHARBOR', 'MANUS', 'OPENAI', 'OPENROUTER', 'PARALLEL', 'PERPLEXITY', 'SBER', 'SWOO', 'VEAI', 'VELORA', 'YANDEX', 'ZAI', 'OTHER')")
         return value
 
     @validator('currency')

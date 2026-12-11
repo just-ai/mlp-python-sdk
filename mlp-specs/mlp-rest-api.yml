@@ -163,6 +163,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -216,6 +217,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -2444,6 +2446,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -2517,6 +2520,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -2574,6 +2578,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -2637,6 +2642,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -2690,6 +2696,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -8404,6 +8411,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -8450,6 +8458,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -8492,6 +8501,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -9714,6 +9724,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -9786,6 +9797,7 @@ paths:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -14546,6 +14558,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -14590,6 +14603,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -17097,6 +17111,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -17209,6 +17224,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -17298,6 +17314,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -17472,6 +17489,7 @@ components:
             - ALIBABA
             - ANTHROPIC
             - BYTEDANCE
+            - CAILALLM
             - DEEPSEEK
             - FAL
             - GAMMA
@@ -17503,6 +17521,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -17545,6 +17564,7 @@ components:
             - ALIBABA
             - ANTHROPIC
             - BYTEDANCE
+            - CAILALLM
             - DEEPSEEK
             - FAL
             - GAMMA
@@ -19815,6 +19835,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
@@ -21479,6 +21500,7 @@ components:
           - ALIBABA
           - ANTHROPIC
           - BYTEDANCE
+          - CAILALLM
           - DEEPSEEK
           - FAL
           - GAMMA
