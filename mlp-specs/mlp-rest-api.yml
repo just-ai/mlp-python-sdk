@@ -52,7 +52,7 @@ paths:
         content:
           application/json:
             schema:
-              $ref: "#/components/schemas/DefaultSpendingLimitsData"
+              $ref: "#/components/schemas/DefaultSpendingLimitsUpdateData"
         required: true
       responses:
         "200":
@@ -14195,9 +14195,7 @@ paths:
                 type: object
 components:
   schemas:
-    DefaultSpendingLimitsData:
-      required:
-      - spendingLimits
+    DefaultSpendingLimitsUpdateData:
       type: object
       properties:
         spendingLimits:
@@ -14220,6 +14218,15 @@ components:
           - HOUR
           - DAY
           - MONTH
+    DefaultSpendingLimitsData:
+      required:
+      - spendingLimits
+      type: object
+      properties:
+        spendingLimits:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpendingLimit"
     BooleanConstant:
       required:
       - name
