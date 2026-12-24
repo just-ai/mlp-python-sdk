@@ -25,6 +25,7 @@ from typing import Optional
 
 from mlp_api.models.account_keys_result import AccountKeysResult
 from mlp_api.models.default_spending_limits_data import DefaultSpendingLimitsData
+from mlp_api.models.default_spending_limits_update_data import DefaultSpendingLimitsUpdateData
 
 from mlp_api.api_client import ApiClient
 from mlp_api.api_response import ApiResponse
@@ -339,19 +340,19 @@ class AccountKeysEndpointApi:
             _request_auth=_params.get('_request_auth'))
 
     @validate_arguments
-    def put_default_spending_limits(self, account : Annotated[StrictStr, Field(..., description="Account id or account name")], default_spending_limits_data : DefaultSpendingLimitsData, mlp_api_key : Annotated[Optional[StrictStr], Field(description="token to use instead of a session")] = None, **kwargs) -> DefaultSpendingLimitsData:  # noqa: E501
+    def put_default_spending_limits(self, account : Annotated[StrictStr, Field(..., description="Account id or account name")], default_spending_limits_update_data : DefaultSpendingLimitsUpdateData, mlp_api_key : Annotated[Optional[StrictStr], Field(description="token to use instead of a session")] = None, **kwargs) -> DefaultSpendingLimitsData:  # noqa: E501
         """put_default_spending_limits  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.put_default_spending_limits(account, default_spending_limits_data, mlp_api_key, async_req=True)
+        >>> thread = api.put_default_spending_limits(account, default_spending_limits_update_data, mlp_api_key, async_req=True)
         >>> result = thread.get()
 
         :param account: Account id or account name (required)
         :type account: str
-        :param default_spending_limits_data: (required)
-        :type default_spending_limits_data: DefaultSpendingLimitsData
+        :param default_spending_limits_update_data: (required)
+        :type default_spending_limits_update_data: DefaultSpendingLimitsUpdateData
         :param mlp_api_key: token to use instead of a session
         :type mlp_api_key: str
         :param async_req: Whether to execute the request asynchronously.
@@ -369,22 +370,22 @@ class AccountKeysEndpointApi:
         if '_preload_content' in kwargs:
             message = "Error! Please call the put_default_spending_limits_with_http_info method with `_preload_content` instead and obtain raw data from ApiResponse.raw_data"  # noqa: E501
             raise ValueError(message)
-        return self.put_default_spending_limits_with_http_info(account, default_spending_limits_data, mlp_api_key, **kwargs)  # noqa: E501
+        return self.put_default_spending_limits_with_http_info(account, default_spending_limits_update_data, mlp_api_key, **kwargs)  # noqa: E501
 
     @validate_arguments
-    def put_default_spending_limits_with_http_info(self, account : Annotated[StrictStr, Field(..., description="Account id or account name")], default_spending_limits_data : DefaultSpendingLimitsData, mlp_api_key : Annotated[Optional[StrictStr], Field(description="token to use instead of a session")] = None, **kwargs) -> ApiResponse:  # noqa: E501
+    def put_default_spending_limits_with_http_info(self, account : Annotated[StrictStr, Field(..., description="Account id or account name")], default_spending_limits_update_data : DefaultSpendingLimitsUpdateData, mlp_api_key : Annotated[Optional[StrictStr], Field(description="token to use instead of a session")] = None, **kwargs) -> ApiResponse:  # noqa: E501
         """put_default_spending_limits  # noqa: E501
 
         This method makes a synchronous HTTP request by default. To make an
         asynchronous HTTP request, please pass async_req=True
 
-        >>> thread = api.put_default_spending_limits_with_http_info(account, default_spending_limits_data, mlp_api_key, async_req=True)
+        >>> thread = api.put_default_spending_limits_with_http_info(account, default_spending_limits_update_data, mlp_api_key, async_req=True)
         >>> result = thread.get()
 
         :param account: Account id or account name (required)
         :type account: str
-        :param default_spending_limits_data: (required)
-        :type default_spending_limits_data: DefaultSpendingLimitsData
+        :param default_spending_limits_update_data: (required)
+        :type default_spending_limits_update_data: DefaultSpendingLimitsUpdateData
         :param mlp_api_key: token to use instead of a session
         :type mlp_api_key: str
         :param async_req: Whether to execute the request asynchronously.
@@ -416,7 +417,7 @@ class AccountKeysEndpointApi:
 
         _all_params = [
             'account',
-            'default_spending_limits_data',
+            'default_spending_limits_update_data',
             'mlp_api_key'
         ]
         _all_params.extend(
@@ -461,8 +462,8 @@ class AccountKeysEndpointApi:
         _files = {}
         # process the body parameter
         _body_params = None
-        if _params['default_spending_limits_data'] is not None:
-            _body_params = _params['default_spending_limits_data']
+        if _params['default_spending_limits_update_data'] is not None:
+            _body_params = _params['default_spending_limits_update_data']
 
         # set the HTTP header `Accept`
         _header_params['Accept'] = self.api_client.select_header_accept(
