@@ -34,11 +34,12 @@ class FrontendSettings(BaseModel):
     currency_type: StrictStr = Field(default=..., alias="currencyType")
     english_only: StrictBool = Field(default=..., alias="englishOnly")
     refill_by_manager: StrictBool = Field(default=..., alias="refillByManager")
+    invoice_payment_enabled: StrictBool = Field(default=..., alias="invoicePaymentEnabled")
     save_clicks_enabled: StrictBool = Field(default=..., alias="saveClicksEnabled")
     license: LicenseSettings = Field(...)
     env_name: StrictStr = Field(default=..., alias="envName")
     docs_url: Optional[StrictStr] = Field(default=None, alias="docsUrl")
-    __properties = ["isSystemAccount", "isBillingEnabled", "isArchiveEnabled", "isJayGuardEnabled", "isExtendedLanding", "currencyType", "englishOnly", "refillByManager", "saveClicksEnabled", "license", "envName", "docsUrl"]
+    __properties = ["isSystemAccount", "isBillingEnabled", "isArchiveEnabled", "isJayGuardEnabled", "isExtendedLanding", "currencyType", "englishOnly", "refillByManager", "invoicePaymentEnabled", "saveClicksEnabled", "license", "envName", "docsUrl"]
 
     @validator('currency_type')
     def currency_type_validate_enum(cls, value):
@@ -94,6 +95,7 @@ class FrontendSettings(BaseModel):
             "currency_type": obj.get("currencyType"),
             "english_only": obj.get("englishOnly"),
             "refill_by_manager": obj.get("refillByManager"),
+            "invoice_payment_enabled": obj.get("invoicePaymentEnabled"),
             "save_clicks_enabled": obj.get("saveClicksEnabled"),
             "license": LicenseSettings.from_dict(obj.get("license")) if obj.get("license") is not None else None,
             "env_name": obj.get("envName"),
