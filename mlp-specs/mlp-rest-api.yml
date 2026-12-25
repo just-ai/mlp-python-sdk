@@ -20927,6 +20927,7 @@ components:
       - currencyType
       - englishOnly
       - envName
+      - invoicePaymentEnabled
       - isArchiveEnabled
       - isBillingEnabled
       - isExtendedLanding
@@ -20955,6 +20956,8 @@ components:
         englishOnly:
           type: boolean
         refillByManager:
+          type: boolean
+        invoicePaymentEnabled:
           type: boolean
         saveClicksEnabled:
           type: boolean
